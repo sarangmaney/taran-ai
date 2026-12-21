@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tāraṇ · Agricultural intelligence for Maharashtra</title>
+<meta name="description" content="Tāraṇ splits Maharashtra into 9,275 hexagons and keeps satellite, weather, soil and water data for each one, from the soil to the clouds. Tāraṇ AI answers in English, Marathi and Hindi, with the source behind every number.">
+<meta property="og:title" content="Tāraṇ · Agricultural intelligence for Maharashtra">
+<meta property="og:description" content="Every field of Maharashtra, from the soil to the clouds. 9,275 hexagons, 35 years of satellite rainfall, plot-by-plot land use since 2016.">
+<meta property="og:image" content="https://sarangmaney.github.io/taran-ai/img/map-ndvi.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101631; --ink-2:#3a4263; --muted:#6b7394; --line:#e3e5f2; --bg:#f6f6fc; --card:#ffffff;
+  --blue:#2f5bea; --blue-soft:#e9eefe; --green:#1f8a52; --green-soft:#e6f5ec; --amber:#b86a00; --amber-soft:#fdf1df;
+  --violet:#6c5ce7; --radius:18px; --shadow:0 1px 2px rgba(16,22,49,.04),0 8px 28px rgba(16,22,49,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(246,246,252,.82);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(227,229,242,.8)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;letter-spacing:.12em;font-size:15px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{font-weight:500;letter-spacing:.14em;color:var(--muted);font-size:10.5px;margin-left:4px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px}
+nav ul a{color:var(--ink-2)} nav ul a:hover{color:var(--blue)}
+@media (max-width:860px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:76px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-200px -200px auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(108,92,231,.16),transparent);pointer-events:none}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;margin:14px 0 18px;max-width:900px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:760px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted)}
+@media (max-width:980px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.hero-shot{margin-top:44px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(16,22,49,.16)}
+
+/* sections */
+section{padding:72px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);padding:6px 12px;border-radius:999px}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin:16px 0 12px;max-width:860px}
+.sub{color:var(--ink-2);font-size:17.5px;max-width:780px;margin:0 0 34px}
+
+/* problem */
+.problem{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.problem blockquote{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.25}
+.problem ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.problem li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink-2)}
+.problem li b{color:var(--ink)}
+@media (max-width:860px){.problem{grid-template-columns:1fr}}
+
+/* showcase */
+.show{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.show figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.show figure.wide{grid-column:1/-1}
+.show figcaption{padding:16px 20px 18px}
+.show figcaption b{display:block;font-size:16.5px;margin-bottom:4px}
+.show figcaption span{color:var(--ink-2);font-size:14.5px}
+.show img{border-bottom:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+@media (max-width:860px){.show{grid-template-columns:1fr}}
+
+/* audiences */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;color:var(--ink-2)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}
+.panel.on{display:block}
+.who{display:grid;grid-template-columns:320px 1fr;gap:28px}
+.who .intro{background:linear-gradient(160deg,#eef1ff,#f7f2ff);border:1px solid var(--line);border-radius:var(--radius);padding:24px;align-self:start}
+.who .intro h3{font-size:24px;margin:0 0 8px}
+.who .intro p{margin:0;color:var(--ink-2);font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.feat h4{margin:0 0 6px;font-size:15.5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.feat p{margin:0;color:var(--ink-2);font-size:14px}
+.tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.live{background:var(--green-soft);color:var(--green)}
+.tag.built{background:var(--blue-soft);color:var(--blue)}
+.tag.next{background:var(--amber-soft);color:var(--amber)}
+@media (max-width:980px){.who{grid-template-columns:1fr}.feats{grid-template-columns:1fr}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:18px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step i{font-style:normal;font-size:12px;font-weight:700;color:var(--violet);letter-spacing:.1em}
+.step h4{margin:8px 0 6px;font-size:17px}
+.step p{margin:0;color:var(--ink-2);font-size:14px}
+@media (max-width:980px){.how{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.how{grid-template-columns:1fr}}
+
+/* data */
+.data{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.cell h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cell dl{margin:0;display:grid;gap:8px}
+.cell dt{font-weight:600;font-size:14.5px}
+.cell dd{margin:0 0 4px;color:var(--ink-2);font-size:13.5px}
+@media (max-width:980px){.data{grid-template-columns:1fr}}
+
+/* upgrades + timeline */
+.ups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.up{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.up b{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:4px}
+.up span{color:var(--ink-2);font-size:14px}
+@media (max-width:980px){.ups{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ups{grid-template-columns:1fr}}
+.timeline{margin-top:40px;border-left:2px solid var(--line);padding-left:24px;display:grid;gap:18px}
+.tl{position:relative}
+.tl:before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.tl b{font-size:14px;color:var(--blue)}
+.tl p{margin:2px 0 0;color:var(--ink-2);font-size:14.5px}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.road .r{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:#fff}
+.road .r.now{background:linear-gradient(160deg,#101631,#28306a);color:#fff;border-color:#101631}
+.road .r.now p,.road .r.now li{color:#d6daf5}
+.road h4{margin:6px 0 8px;font-size:20px}
+.road p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+.road ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px;display:grid;gap:4px}
+.road small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.75}
+@media (max-width:860px){.road{grid-template-columns:1fr}}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pr{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pr h4{margin:0 0 6px;font-size:16px}
+.pr p{margin:0;color:var(--ink-2);font-size:14px}
+@media (max-width:860px){.princ{grid-template-columns:1fr}}
+
+/* contact + footer */
+.contact{background:linear-gradient(140deg,#101631,#2a2f6b 60%,#4b3fb3);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.contact h2{color:#fff;margin-top:0}
+.contact p{color:#d6daf5;margin:0}
+.contact .btn{background:#fff;color:var(--ink);border-color:#fff}
+@media (max-width:860px){.contact{grid-template-columns:1fr;padding:32px}}
+footer{padding:36px 0 50px;color:var(--muted);font-size:12.5px}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .sources{margin-top:16px;line-height:1.6;max-width:980px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="Tāraṇ logo">TĀRAṆ <small>AGRICULTURAL INTELLIGENCE</small></a>
+    <ul>
+      <li><a href="#see">See it</a></li>
+      <li><a href="#who">Who it's for</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#new">What's new</a></li>
+      <li><a href="#next">Roadmap</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Tāraṇ AI · Maharashtra</div>
+    <h1 class="serif">Every field of Maharashtra, from the soil to the clouds.</h1>
+    <p class="lead">Tāraṇ splits the whole state into 9,275 hexagons of about 36 km² each. For every hexagon it keeps satellite, weather, soil and water data, going back up to 35 years. Tāraṇ AI reads it together with a knowledge network of crops, pests, plants and farming variables, and answers in English, Marathi and Hindi, with the source and date behind every number.</p>
+    <div class="cta">
+      <a class="btn primary" href="#see">See it working →</a>
+      <a class="btn" href="#who">Who it's for</a>
+      <a class="btn" href="#contact">Request a live demo</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>9,275</b><span>hexagons cover all of Maharashtra</span></div>
+      <div class="stat"><b>35 years</b><span>of satellite rainfall for every hexagon, 1991–2026</span></div>
+      <div class="stat"><b>3,704</b><span>plots mapped in one hexagon since 2016</span></div>
+      <div class="stat"><b>4,39,103</b><span>nodes in the knowledge network</span></div>
+      <div class="stat"><b>32,698</b><span>villages, towns and talukas findable</span></div>
+      <div class="stat"><b>3</b><span>languages: English, मराठी, हिंदी</span></div>
+    </div>
+    <div class="hero-shot"><img src="img/map-ndvi.jpg" alt="Tāraṇ's 3D Maharashtra map showing vegetation (NDVI) for every hexagon, with the weakest places listed" width="1280" height="800"></div>
+  </div>
+</header>
+
+<section class="alt" id="why">
+  <div class="wrap problem">
+    <div>
+      <span class="band">Why Tāraṇ</span>
+      <blockquote class="serif" style="margin-top:18px">Drought is declared taluka by taluka. Crop insurance is settled village by village from a few samples. Nobody could see it field by field.</blockquote>
+    </div>
+    <ul>
+      <li><b>One place for every number.</b> Rain, vegetation, soil, temperature, water and land use, for the same hexagon, on the same page.</li>
+      <li><b>Every value shows where it came from.</b> Source, date, resolution, and whether it was measured or estimated.</li>
+      <li><b>Built for Maharashtra's drought farming.</b> Started in Lodga (Ausa, Latur), built so that every hexagon can catch up to it.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="see">
+  <div class="wrap">
+    <span class="band">See it working</span>
+    <h2 class="serif">The live system, as it runs today.</h2>
+    <p class="sub">Screenshots taken from the running Tāraṇ portal on 21 December 2026. A live walkthrough is available on request.</p>
+    <div class="show">
+      <figure class="wide">
+        <img src="img/home.jpg" alt="Tāraṇ home: the knowledge network with 4,39,103 nodes and 8,09,513 connections" loading="lazy">
+        <figcaption><b>One knowledge network</b><span>4,39,103 nodes and 8,09,513 connections: 1,669 farming variables, 46 domains, 4,20,532 plant taxa and 295 crops, joined in one network with Tāraṇ at the centre.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/hex-lodga.jpg" alt="Hexagon page for Lodga with terrain, drought gauge, NDVI, soil wetness, rainfall and surface temperature" loading="lazy">
+        <figcaption><b>One page per hexagon, crust to clouds</b><span>Terrain in 3D, the rainfall drought gauge (SPI-3), greenness, soil wetness, rainfall and surface temperature, with a 12-layer stack from the soil up.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/analysis-lodga.jpg" alt="Plot analysis for Lodga showing 3,704 plots and land use by year" loading="lazy">
+        <figcaption><b>Plot analysis, 2016 to today</b><span>3,704 probable plots in Lodga, each traced every season: land use by year, single, double or triple cropping, new water, new construction, and what became what.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/analysis-loni.jpg" alt="Plot analysis for Loni Kalbhor near Pune with 3,523 plots" loading="lazy">
+        <figcaption><b>Same method, any hexagon</b><span>Loni Kalbhor near Pune: 3,523 plots. Plot analysis runs today on five standard hexagons across Latur, Pune, Nagpur and Nashik.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/library.jpg" alt="Tāraṇ library with knowledge counts and collections" loading="lazy">
+        <figcaption><b>A library that checks itself</b><span>Plants and varieties, a plant variable library, crust-to-cloud definitions, agro-climatic zones and source catalogues, with a structure check on every load.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="who">
+  <div class="wrap">
+    <span class="band">Who it's for</span>
+    <h2 class="serif">Four kinds of users, one system underneath.</h2>
+    <p class="sub">Each feature is marked with where it stands today: running on the Tāraṇ server, built and tested, or next.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="gov">Government &amp; officers</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="farm">Farmers</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="res">Researchers &amp; agronomists</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="dev">Partners &amp; developers</button>
+    </div>
+
+    <div class="panel on" id="p-gov">
+      <div class="who">
+        <div class="intro"><h3 class="serif">Taluka, district and state</h3><p>See every hexagon of the state on one map, compare places, check drought and flood, and send field teams where the numbers are weakest, before any official figure is set.</p></div>
+        <div class="feats">
+          <div class="feat"><h4>3D Maharashtra map <span class="tag live">Live</span></h4><p>All 9,275 hexagons by year: rainfall, drought index (SPI-3), vegetation, surface temperature, and the VCI, TCI and VHI health indices. A year opens in about a second.</p></div>
+          <div class="feat"><h4>Hexagon page, crust to clouds <span class="tag live">Live</span></h4><p>12 stacked layers per hexagon, each with value, source, date, resolution, and whether it is measured or estimated.</p></div>
+          <div class="feat"><h4>Area questions <span class="tag live">Live</span></h4><p>Answers for a district, taluka, region or the whole state, and comparisons between them.</p></div>
+          <div class="feat"><h4>Plot analysis <span class="tag live">Live</span></h4><p>Every field plot from 2016: cultivated area, cropping intensity, water and built-up land. Five standard hexagons today; Latur district in progress.</p></div>
+          <div class="feat"><h4>Flood and waterlogging check <span class="tag live">Live</span></h4><p>New open water from the latest Sentinel-1 radar pass, every three days, on the standard hexagons.</p></div>
+          <div class="feat"><h4>Field-check package <span class="tag built">Built</span></h4><p>A random sample of plots to visit, a field sheet, and an error-adjusted area estimate.</p></div>
+          <div class="feat"><h4>Agro-climatic zones <span class="tag live">Live</span></h4><p>9 zones derived from Tāraṇ's own rainfall, vegetation and drought data, labelled as derived, not official.</p></div>
+          <div class="feat"><h4>Taluka brief <span class="tag built">Built</span></h4><p>A weekly brief for a taluka or farmer producer organisation: water, crops at risk, and follow-ups that a named person approves.</p></div>
+          <div class="feat"><h4>Place finder <span class="tag live">Live</span></h4><p>32,698 villages, towns, talukas and districts, including Marathi spellings: कामठी finds Kamptee.</p></div>
+          <div class="feat"><h4>Bring any hexagon up to the pilot <span class="tag live">Live</span></h4><p>"Optimise this hex" brings any hexagon up to the data level of the Lodga pilot, with progress shown.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-farm">
+      <div class="who">
+        <div class="intro"><h3 class="serif">Through apps and field teams</h3><p>Farmers reach Tāraṇ today through field teams and partner apps. Advice that could cost a farmer money waits for an agronomist's sign-off.</p></div>
+        <div class="feats">
+          <div class="feat"><h4>Ask Tāraṇ AI <span class="tag live">Live</span></h4><p>Ask by text in English, Marathi or Hindi. Answers use Tāraṇ's own data and say where each number came from, and close with one useful next step.</p></div>
+          <div class="feat"><h4>Crop stage from satellite <span class="tag live">Live</span></h4><p>The crop's growth stage and canopy, estimated without a field visit.</p></div>
+          <div class="feat"><h4>Soil explainer <span class="tag live">Live</span></h4><p>The soil of a place in plain words, starting with pH.</p></div>
+          <div class="feat"><h4>Farm "what-if" twin <span class="tag live">Live</span></h4><p>Compares options such as sowing date with the AquaCrop and WOFOST crop models over past seasons. For comparing, not for forecasting yield.</p></div>
+          <div class="feat"><h4>Field trial sheets <span class="tag live">Live</span></h4><p>Upload a trial sheet or a geotagged photo; Tāraṇ compares treated and untreated plots.</p></div>
+          <div class="feat"><h4>Crop problem answers (Sambhav) <span class="tag built">Built</span></h4><p>Narrows down a pest or disease with short yes/no questions across 1,010 records for 99 crops. Held until an agronomist approves.</p></div>
+          <div class="feat"><h4>Crop photo check <span class="tag next">Next</span></h4><p>Likely causes and look-alikes from a photo, never a diagnosis. Photos are kept by hexagon, without names.</p></div>
+          <div class="feat"><h4>Farmer's own sign-in <span class="tag next">Next</span></h4><p>Phone sign-in with consent kept per farmer; a farmer's data can be withdrawn at any time.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-res">
+      <div class="who">
+        <div class="intro"><h3 class="serif">Evidence you can replay</h3><p>Every value carries its source, version and evidence, so any number Tāraṇ gives can be traced and checked again.</p></div>
+        <div class="feats">
+          <div class="feat"><h4>Knowledge network <span class="tag live">Live</span></h4><p>Plants, crops, varieties, pests, diseases and variables in one searchable network.</p></div>
+          <div class="feat"><h4>Plants and varieties <span class="tag live">Live</span></h4><p>One report per plant: evidence, growing ranges, and what changes the plant.</p></div>
+          <div class="feat"><h4>Variable universe <span class="tag built">Built</span></h4><p>2,046,686 farming and nature variables with stable codes, and 13,001 coded cause-and-effect links so far.</p></div>
+          <div class="feat"><h4>Working equations <span class="tag built">Built</span></h4><p>22 of 150 crust-to-clouds equations compute on real hexagon values, such as Penman-Monteith crop water use.</p></div>
+          <div class="feat"><h4>Crop fit curves <span class="tag built">Built</span></h4><p>How well each crop suits a hexagon's soil pH, rainfall and temperature, from cited ranges for 236 crops.</p></div>
+          <div class="feat"><h4>Crop problem memory <span class="tag built">Built</span></h4><p>1,010 pest and disease records for 99 of 101 primary crops, from TNAU, NIPHM and Vikaspedia.</p></div>
+          <div class="feat"><h4>How Tāraṇ AI thinks <span class="tag live">Live</span></h4><p>14 named thinking steps (observe, infer, compare, verify, decide…), with the trace shown for each answer.</p></div>
+          <div class="feat"><h4>Evaluate and validate <span class="tag live">Live</span></h4><p>Keeps every simulation run, scores it against held-out data, and records the reviewer's decision.</p></div>
+          <div class="feat"><h4>Open data formats <span class="tag built">Built</span></h4><p>A STAC satellite catalogue (17 collections, 11,265 items with checksums), hex × time cubes, plot files in GeoParquet, licence notices on every export.</p></div>
+          <div class="feat"><h4>Sandbox simulator <span class="tag next">Next</span></h4><p>Scenario builder: sow two weeks later, drip instead of flood, a drier year.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-dev">
+      <div class="who">
+        <div class="intro"><h3 class="serif">Build on Tāraṇ</h3><p>One call gives a hexagon's profile. Keys, quotas and a public filter that fails closed keep restricted data and farmer data out.</p></div>
+        <div class="feats">
+          <div class="feat"><h4>Hex Profile API <span class="tag built">Built</span></h4><p>A hexagon's or a location's profile, place search, crop requirements, with OpenAPI. Running on the server; opens publicly once it has its domain and HTTPS.</p></div>
+          <div class="feat"><h4>Keys, quotas, public filter <span class="tag built">Built</span></h4><p>Partner and builder keys with daily quotas and region limits. The filter leaked nothing in its tests.</p></div>
+          <div class="feat"><h4>App alerts per hexagon <span class="tag built">Built</span></h4><p>Tells an app what to show now: heavy rain, heat, cold nights, dry soil, drought, wind, fire, flood. Rules cover 600 kinds of rural apps.</p></div>
+          <div class="feat"><h4>Connector for AI apps (MCP) <span class="tag built">Built</span></h4><p>20 read-only Tāraṇ tools that any AI assistant can call, behind the same tool table as everything else.</p></div>
+          <div class="feat"><h4>Rural app builders kit <span class="tag built">Built</span></h4><p>Free region keys, a starter guide and three example apps in Marathi, Hindi and English.</p></div>
+          <div class="feat"><h4>Farmer data integration <span class="tag built">Built</span></h4><p>For farm apps and devices: consent-first farmer records, safe observation upload, signed webhooks. Withdrawn consent removes data from partners' copies.</p></div>
+          <div class="feat"><h4>API keys page <span class="tag live">Live</span></h4><p>Create, rotate and revoke keys. Only a hash of each key is stored.</p></div>
+          <div class="feat"><h4>Data labels on every field <span class="tag built">Built</span></h4><p>Every API field is labelled: public, licence-restricted, farmer personal, farmer plot, consent-shared or internal.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend"><span><i class="tag live">Live</i> running on the Tāraṇ server (private access)</span><span><i class="tag built">Built</i> built and tested, being switched on</span><span><i class="tag next">Next</i> designed, being built</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="band">How it works</span>
+    <h2 class="serif">Observe, connect, check, answer.</h2>
+    <p class="sub">One Tāraṇ AI, not a set of separate tools: one data store, one question entry, one write check, one clock for every scheduled job.</p>
+    <div class="how">
+      <div class="step"><i>01 · OBSERVE</i><h4>Collect</h4><p>Open satellites, weather models, soil maps and field records arrive on a schedule, each kept with its checksum and licence.</p></div>
+      <div class="step"><i>02 · CONNECT</i><h4>Place on the hexagon</h4><p>Every value lands on its hexagon and is linked to the variables, crops and plants it describes.</p></div>
+      <div class="step"><i>03 · CHECK</i><h4>Label and verify</h4><p>Measured or estimated, coarse or fine, licensed or restricted: every value says what it is. Gaps are shown, never filled in.</p></div>
+      <div class="step"><i>04 · ANSWER</i><h4>Explain with sources</h4><p>Tāraṇ AI answers in English, Marathi or Hindi, with the source, date and release behind each number.</p></div>
+    </div>
+    <div class="princ" style="margin-top:22px">
+      <div class="pr"><h4>No number without a source</h4><p>Every value carries where it came from and which data release it belongs to, so any answer can be replayed.</p></div>
+      <div class="pr"><h4>Nothing filled in</h4><p>A missing month stays missing. A coarse layer is labelled coarse. An estimate is never shown as a measurement.</p></div>
+      <div class="pr"><h4>Farmers' data stays theirs</h4><p>Consent is kept per farmer; withdrawing it removes their data, including from partners' copies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="data">
+  <div class="wrap">
+    <span class="band">Data Tāraṇ holds</span>
+    <h2 class="serif">Open satellites at the base, field truth at the top.</h2>
+    <p class="sub">Statewide wherever an open source covers the state at a fine enough scale; pilot areas first where it does not yet.</p>
+    <div class="data">
+      <div class="cell"><h4>Place</h4><dl>
+        <dt>9,275 hexagons</dt><dd>All of Maharashtra at about 36 km² each</dd>
+        <dt>32,698 places</dt><dd>Villages, towns, talukas and districts, in English and Marathi</dd>
+        <dt>Plot boundaries</dt><dd>Probable plots from satellite on five standard hexagons</dd>
+      </dl></div>
+      <div class="cell"><h4>Rain and drought</h4><dl>
+        <dt>CHIRPS rainfall, 1991–2026</dt><dd>Monthly, about 5.5 km, statewide, with the SPI drought index</dd>
+        <dt>GPM IMERG</dt><dd>Daily satellite rainfall for pilot areas</dd>
+        <dt>Drought health</dt><dd>VCI, TCI and VHI statewide, from vegetation and temperature</dd>
+      </dl></div>
+      <div class="cell"><h4>Vegetation and heat</h4><dl>
+        <dt>MODIS NDVI, 2001–2026</dt><dd>Statewide, 500 m, with a crop-screened version</dd>
+        <dt>MODIS surface temperature, 2001–2026</dt><dd>Statewide, 1 km, with a labelled warning from 2022</dd>
+        <dt>Sentinel-2 and Landsat</dt><dd>10–30 m seasonal greenness for plot analysis</dd>
+      </dl></div>
+      <div class="cell"><h4>Soil, land and water</h4><dl>
+        <dt>SoilGrids, 0–30 cm</dt><dd>Texture, pH, organic carbon, water holding, for all 9,275 hexagons</dd>
+        <dt>Terrain, land cover, surface water</dt><dd>Copernicus DEM, ESA WorldCover, JRC water; statewide run in progress</dd>
+        <dt>Sentinel-1 radar</dt><dd>Flood and waterlogging checks every three days</dd>
+      </dl></div>
+      <div class="cell"><h4>Weather and soil water</h4><dl>
+        <dt>ERA5-Land</dt><dd>Soil water at four depths and air temperature, about 9 km</dd>
+        <dt>NASA POWER</dt><dd>Temperature, humidity, sun and water use, labelled as coarse</dd>
+        <dt>SMAP and ECMWF</dt><dd>Soil moisture and forecasts for pilot areas</dd>
+      </dl></div>
+      <div class="cell"><h4>Knowledge</h4><dl>
+        <dt>4,20,532 plant taxa · 295 crops</dt><dd>With varieties, growing ranges and cited effects</dd>
+        <dt>1,010 crop problem records</dt><dd>Pests and diseases for 99 of 101 primary crops</dd>
+        <dt>2,046,686 variables</dt><dd>One stable code each; 150 crust-to-clouds equations</dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <span class="band">What's new</span>
+    <h2 class="serif">Recent upgrades.</h2>
+    <p class="sub">Tāraṇ moved to its own server in India in December, and the system underneath became one.</p>
+    <div class="ups">
+      <div class="up"><b>Own server in India</b><span>Tāraṇ runs on its own server in Mumbai, with every night's database backed up, read back in full and checked.</span></div>
+      <div class="up"><b>3.5 GB → 0.36 GB</b><span>Portal memory at rest, confirmed on the server after 8 hours of running.</span></div>
+      <div class="up"><b>1.7 GB → 1.1 GB</b><span>Publishing a data release now handles one dataset at a time, so its memory no longer grows with the data.</span></div>
+      <div class="up"><b>12 s → 1 s</b><span>The 3D Maharashtra map opens a year in about a second; a drought year in 0.03 s.</span></div>
+      <div class="up"><b>One Tāraṇ AI</b><span>One code layout, one event bus, one question entry, one front door, one clock, one copy of the shared maths.</span></div>
+      <div class="up"><b>One vocabulary</b><span>4,342 old identifiers mapped to one coding system; none left without a reason.</span></div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><b>15–16 Dec</b><p>Tāraṇ 2.3 plan approved: products on one core. Moved to its own server, with nightly backups.</p></div>
+      <div class="tl"><b>17 Dec</b><p>"One Tāraṇ AI" plan approved: shared maths in one place, 22 equations running, crop fit curves, a relation evidence ledger, one observation record.</p></div>
+      <div class="tl"><b>18 Dec</b><p>Hex Profile API with keys and a public filter; connector for AI apps (20 tools); hexagon reports; taluka brief; rural builders kit; app alerts; fire, forecast, market and scheme routes; Marathi and Hindi place and crop finder.</p></div>
+      <div class="tl"><b>19 Dec</b><p>One event bus and one question entry. Crop problem memory to 1,010 records for 99 crops. New sources: ICAR crop bulletins, FAO crop water response, district crop statistics, groundwater and reservoir reports, district contingency plans.</p></div>
+      <div class="tl"><b>20 Dec</b><p>Sentinel-1 flood check every three days. Real-data run of the public API on five hexagons. One front door: shared reads, one write check, one clock with an agents dashboard.</p></div>
+      <div class="tl"><b>21 Dec</b><p>Portal memory fix confirmed on the server. Crop fit reads rainfall from the shared release in about 0.01 s. Data publishing streams one dataset at a time. Pulse growing ranges read from IIPR books.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="next">
+  <div class="wrap">
+    <span class="band">Roadmap</span>
+    <h2 class="serif">Lodga → all of Maharashtra → India.</h2>
+    <p class="sub">The pilot hexagon sets the bar. Every other hexagon catches up to it, one capability at a time.</p>
+    <div class="road">
+      <div class="r now"><small>Now</small><h4>Maharashtra, statewide</h4><p>Bring every pilot-only layer to all 9,275 hexagons.</p><ul><li>Soil water, daily rain and soil moisture statewide</li><li>Plot analysis beyond the five standard hexagons</li><li>Field visits to check the estimates</li></ul></div>
+      <div class="r"><small>Next</small><h4>Open to partners</h4><p>Switch on what is built and tested.</p><ul><li>Public Hex Profile API on its own domain</li><li>Partner keys and the AI app connector</li><li>Farmer sign-in with consent</li><li>Sandbox scenario simulator</li></ul></div>
+      <div class="r"><small>Then</small><h4>India</h4><p>The same hexagon method for every state, with state datasets and government hosting.</p><ul><li>State data access and official boundaries</li><li>Agronomist-approved advice</li><li>Calibrated crop models</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2 class="serif">See Tāraṇ live.</h2>
+        <p>The full system runs on Tāraṇ's server with private access. For a walkthrough, partner access or a government pilot, get in touch.</p>
+      </div>
+      <div><a class="btn" href="https://sarangmaney.github.io" target="_blank" rel="noopener">Contact Sarang Maney →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="brand" style="font-size:13px"><img src="img/logo.png" alt="" style="width:26px;height:26px">TĀRAṆ</div>
+      <div>Sarang Maney · MTS · 2026</div>
+    </div>
+    <p class="sources">Sources behind the screens: CHIRPS rainfall (Climate Hazards Center, UC Santa Barbara); MODIS and SMAP (NASA); NASA POWER; GPM IMERG (NASA/JAXA); Landsat courtesy of the U.S. Geological Survey; contains modified Copernicus Sentinel data 2016–2026; ERA5-Land (Copernicus Climate Change Service); Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space; ESA WorldCover; JRC Global Surface Water; SoilGrids (ISRIC, CC BY 4.0); Kew World Checklist of Vascular Plants; FAO Ecocrop. Values are estimates unless labelled as measured. Screenshots show the running system on 21 December 2026; this page publishes no datasets.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+}));
+</script>
+</body>
+</html>
